@@ -299,7 +299,23 @@
       2000: { transcript: 'annual_meeting/2000_Annual_Meeting.md', analysis: 'annual_meeting/2000_股东大会精译与拆解.md' },
       2001: { transcript: 'annual_meeting/2001_Annual_Meeting.md', analysis: 'annual_meeting/2001_股东大会精译与拆解.md' },
       2002: { transcript: 'annual_meeting/2002_Annual_Meeting.md', analysis: 'annual_meeting/2002_股东大会精译与拆解.md' },
-      2003: { transcript: 'annual_meeting/2003_Annual_Meeting.md', analysis: 'annual_meeting/2003_股东大会精译与拆解.md' }
+      2003: { transcript: 'annual_meeting/2003_Annual_Meeting.md', analysis: 'annual_meeting/2003_股东大会精译与拆解.md' },
+      2004: { transcript: 'annual_meeting/2004_Annual_Meeting.md', analysis: 'annual_meeting/2004_股东大会精译与拆解.md' },
+      2005: { transcript: 'annual_meeting/2005_Annual_Meeting.md', analysis: 'annual_meeting/2005_股东大会精译与拆解.md' },
+      2006: { transcript: 'annual_meeting/2006_Annual_Meeting.md', analysis: 'annual_meeting/2006_股东大会精译与拆解.md' },
+      2007: { transcript: 'annual_meeting/2007_Annual_Meeting.md', analysis: 'annual_meeting/2007_股东大会精译与拆解.md' },
+      2008: { transcript: 'annual_meeting/2008_Annual_Meeting.md', analysis: 'annual_meeting/2008_股东大会精译与拆解.md' },
+      2009: { transcript: 'annual_meeting/2009_Annual_Meeting.md', analysis: 'annual_meeting/2009_股东大会精译与拆解.md' },
+      2010: { transcript: 'annual_meeting/2010_Annual_Meeting.md', analysis: 'annual_meeting/2010_股东大会精译与拆解.md' },
+      2011: { transcript: 'annual_meeting/2011_Annual_Meeting.md', analysis: 'annual_meeting/2011_股东大会精译与拆解.md' },
+      2012: { transcript: 'annual_meeting/2012_Annual_Meeting.md', analysis: 'annual_meeting/2012_股东大会精译与拆解.md' },
+      2013: { transcript: 'annual_meeting/2013_Annual_Meeting.md', analysis: 'annual_meeting/2013_股东大会精译与拆解.md' },
+      2014: { transcript: 'annual_meeting/2014_Annual_Meeting.md', analysis: 'annual_meeting/2014_股东大会精译与拆解.md' },
+      2015: { transcript: 'annual_meeting/2015_Annual_Meeting.md', analysis: 'annual_meeting/2015_股东大会精译与拆解.md' },
+      2016: { transcript: 'annual_meeting/2016_Annual_Meeting.md', analysis: 'annual_meeting/2016_股东大会精译与拆解.md' },
+      2017: { transcript: 'annual_meeting/2017_Annual_Meeting.md', analysis: 'annual_meeting/2017_股东大会精译与拆解.md' },
+      2018: { transcript: 'annual_meeting/2018_Annual_Meeting.md', analysis: 'annual_meeting/2018_股东大会精译与拆解.md' },
+      2019: { transcript: 'annual_meeting/2019_Annual_Meeting.md', analysis: 'annual_meeting/2019_股东大会精译与拆解.md' }
     };
     const state = { year: 1998, questions: { morning: [], afternoon: [] }, session: 'morning', question: null };
     const $ = (selector) => document.querySelector(selector);
@@ -430,8 +446,8 @@
       const list=currentList(), index=list.findIndex(q=>q.number===state.question.number);
       if(index+delta>=0&&index+delta<list.length)return {session:state.session,number:list[index+delta].number};
       const other=state.session==='morning'?'afternoon':'morning';
-      if(delta>0 && other==='afternoon')return {session:other,number:state.questions[other][0].number};
-      if(delta<0 && other==='morning')return {session:other,number:state.questions[other].at(-1).number};
+      if(delta>0 && other==='afternoon'&&state.questions[other].length)return {session:other,number:state.questions[other][0].number};
+      if(delta<0 && other==='morning'&&state.questions[other].length)return {session:other,number:state.questions[other].at(-1).number};
       return null;
     }
     function extractNotes(markdown) {
@@ -492,6 +508,7 @@
         if(source[key].length!==analysis[key].length)throw new Error(`${year} 年${key==='morning'?'上午':'下午'}场原文与中文拆解节数不一致：${source[key].length} / ${analysis[key].length}`);
         state.questions[key]=source[key].map((q,i)=>({...q,...analysis[key][i]}));
       }
+      document.querySelectorAll('.session-tab').forEach(b=>{b.hidden=state.questions[b.dataset.session].length===0;});
       document.title=`${year} 巴菲特股东大会中文翻译与拆解｜伯克希尔原文`;
       const description=document.querySelector('meta[name="description"]');
       if(description)description.content=`${year} 年伯克希尔·哈撒韦股东大会英文原文、逐段中文翻译与逐题中文拆解，了解沃伦·巴菲特和查理·芒格的投资判断。`;
