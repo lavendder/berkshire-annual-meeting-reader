@@ -177,6 +177,9 @@
     .download-links { display:flex; gap:8px; flex-wrap:wrap; margin-top:16px; }
     .download-link { display:inline-flex; align-items:center; gap:7px; padding:7px 10px; border:1px solid #d9ddd5; border-radius:7px; color:#37604a; background:#faf9f4; text-decoration:none; font-size:10px; }
     .download-link:hover { background:#e9efe8; }
+    .utility-stack { height:54px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:0; }
+    .utility-stack .download-trigger { width:31px; height:28px; }
+    .utility-stack .icon-button { height:23px; padding:0 5px; line-height:22px; }
     .download-menu { position:relative; }
     .download-trigger { width:34px; height:34px; display:grid; place-items:center; padding:0; border:1px solid #d9ddd5; border-radius:8px; background:#faf9f4; color:#496254; cursor:pointer; }
     .download-trigger:hover,.download-trigger[aria-expanded="true"] { background:#e9efe8; border-color:#cdd8ce; }
@@ -239,16 +242,18 @@
       <div class="catchphrase">Charlie, what do you think? — “Nothing to add.”</div>
       <div class="top-spacer"></div>
       <span class="preview-pill">1998 年首版 · 译文待校</span>
-      <div class="download-menu">
-        <button class="download-trigger" id="downloadToggle" type="button" aria-label="下载资料" aria-haspopup="menu" aria-expanded="false" aria-controls="downloadMenu" title="下载资料">
-          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.75v9.1m0 0 3.25-3.3M10 11.85 6.75 8.55M3.25 13.5v2.25c0 .55.45 1 1 1h11.5c.55 0 1-.45 1-1V13.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
-        <div class="download-menu-panel" id="downloadMenu" role="menu" aria-label="选择下载文件" hidden>
-          <a class="download-option" role="menuitem" href="annual_meeting/1998_Annual_Meeting.md" download="1998_Annual_Meeting.md"><strong>中英对照实录</strong><small>完整英文原文与逐段中文翻译</small></a>
-          <a class="download-option" role="menuitem" href="annual_meeting/1998_股东大会精译与拆解.md" download="1998_股东大会精译与拆解.md"><strong>中文拆解</strong><small>问题、回答依据与背景分析</small></a>
+      <div class="utility-stack">
+        <div class="download-menu">
+          <button class="download-trigger" id="downloadToggle" type="button" aria-label="下载资料" aria-haspopup="menu" aria-expanded="false" aria-controls="downloadMenu" title="下载资料">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.75v9.1m0 0 3.25-3.3M10 11.85 6.75 8.55M3.25 13.5v2.25c0 .55.45 1 1 1h11.5c.55 0 1-.45 1-1V13.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="download-menu-panel" id="downloadMenu" role="menu" aria-label="选择下载文件" hidden>
+            <a class="download-option" role="menuitem" href="annual_meeting/1998_Annual_Meeting.md" download="1998_Annual_Meeting.md"><strong>中英对照实录</strong><small>完整英文原文与逐段中文翻译</small></a>
+            <a class="download-option" role="menuitem" href="annual_meeting/1998_股东大会精译与拆解.md" download="1998_股东大会精译与拆解.md"><strong>中文解释与拆解</strong><small>问题、回答依据与背景资料</small></a>
+          </div>
         </div>
+        <button class="icon-button" id="typeToggle" aria-label="调整字号">Aa</button>
       </div>
-      <button class="icon-button" id="typeToggle" aria-label="调整字号">Aa</button>
     </header>
     <main class="layout">
       <aside class="year-rail" aria-label="选择年份">
