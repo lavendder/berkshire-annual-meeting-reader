@@ -227,7 +227,7 @@
       <div class="crumb">年会问答　/　<strong id="crumbQuestion">正在载入 1998 年实录…</strong></div>
       <div class="catchphrase">Charlie, what do you think? — “Nothing to add.”</div>
       <div class="top-spacer"></div>
-      <span class="preview-pill">1998 年完整首版</span>
+      <span class="preview-pill">1998 年首版 · 译文待校</span>
       <button class="icon-button" id="typeToggle" aria-label="调整字号">Aa</button>
     </header>
     <main class="layout">
@@ -404,7 +404,7 @@
       const transcript=$('#transcriptPane');
       transcript.innerHTML=`<div class="source-heading"><div><div class="eyebrow">Original transcript</div><h2>${esc(q.sourceTitle||q.title)}</h2><div class="source-title-translation">${esc(q.sourceTitleZh||q.title)}</div></div><span class="line-ref">1998 · ${sessionName} · ${String(q.number).padStart(2,'0')}</span></div>`+
         q.paragraphs.map(p=>`<div class="source-paragraph"><p class="english">${inlineMd(p.english)}</p>${p.chinese?`<p class="translation">${inlineMd(p.chinese.replace(/^中文翻译：/,''))}</p>`:''}</div>`).join('')+
-        `<div class="transcript-footer"><span>原始英文实录与逐段中文翻译</span><span class="small-dot"></span><span>原始 Markdown 可下载</span></div>`;
+        `<div class="transcript-footer"><span>原始英文实录与逐段中文初译</span><span class="small-dot"></span><span>初译待核对 · 原始 Markdown 可下载</span></div>`;
       const notes=extractNotes(q.markdown);
       $('#annotationPane').innerHTML=`<div class="annotation-header"><div class="annotation-icon">注</div><h3>术语与背景注释</h3><span>${notes.length?`${notes.length} 条`:'阅读提示'}</span></div>${notes.length?notes.map(n=>`<div class="note-card">${renderMarkdown(n)}</div>`).join(''):'<p class="empty-note">本题的背景资料和专业名词解释见左侧中文拆解。需要时可下载 Markdown 查看完整内容。</p>'}`;
       updateActiveNav(); analysisPane.scrollTop=0; transcript.scrollTop=0; $('#annotationPane').scrollTop=0;
