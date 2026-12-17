@@ -66,8 +66,10 @@
     .question-nav { min-width: 0; min-height: 0; display: flex; flex-direction: column; background: #efede6; border-right: 1px solid var(--line); }
     .nav-header { padding: 26px 20px 17px; border-bottom: 1px solid #e1ddd3; }
     .eyebrow { color: #858b83; font-size: 10px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
-    .nav-year { margin-top: 4px; font: 500 31px/1.1 Georgia, "Times New Roman", serif; letter-spacing: -.04em; color: #26342c; }
-    .nav-meeting { margin-top: 8px; color: #737b73; font-size: 11px; }
+    .nav-year { margin: 0; font: 500 31px/1.1 Georgia, "Times New Roman", serif; letter-spacing: -.04em; color: #26342c; }
+    .nav-quote { margin-top: 16px; padding: 10px 11px 9px; border-left: 2px solid #91a894; background: #e9e9e0; }
+    .nav-quote blockquote { margin: 0; color: #556158; font: italic 11px/1.65 Georgia, "Times New Roman", serif; }
+    .nav-quote cite { display: block; margin-top: 5px; color: #858b83; font: normal 9px/1.4 -apple-system, BlinkMacSystemFont, sans-serif; }
     .session-tabs { display: flex; gap: 6px; padding: 14px 16px 8px; }
     .session-tab { padding: 5px 9px; border: 1px solid transparent; background: transparent; color: #788078; border-radius: 6px; font-size: 11px; cursor: pointer; }
     .session-tab.active { background: #fffefa; border-color: #e2dfd6; color: var(--green); font-weight: 650; box-shadow: 0 2px 6px rgb(30 40 30 / 4%); }
@@ -81,7 +83,8 @@
     .nav-footnote { margin: auto 18px 16px; padding-top: 12px; border-top: 1px solid #dfdcd2; color: #8b9189; font-size: 10px; line-height: 1.5; }
 
     /* Chinese analysis */
-    .analysis-pane { min-width: 0; min-height: 0; overflow-y: auto; background: var(--paper); padding: 36px clamp(34px, 3.1vw, 58px) 56px; scrollbar-color: #c9c5b9 transparent; }
+    .analysis-pane { min-width: 0; min-height: 0; height: 100%; display: flex; flex-direction: column; overflow: hidden; background: var(--paper); padding: 36px clamp(34px, 3.1vw, 58px) 24px; scrollbar-color: #c9c5b9 transparent; }
+    .analysis-scroll { flex: 1 1 auto; min-height: 0; overflow-y: auto; scrollbar-color: #c9c5b9 transparent; }
     .analysis-meta { display: flex; align-items: center; gap: 8px; color: #758078; font-size: 10px; letter-spacing: .06em; }
     .analysis-meta .dot { width: 4px; height: 4px; border-radius: 50%; background: #92a495; }
     h1 { max-width: 700px; margin: 19px 0 20px; color: #202d25; font: 500 clamp(28px, 2.4vw, 38px)/1.28 Georgia, "Noto Serif SC", "Songti SC", serif; letter-spacing: -.035em; }
@@ -102,9 +105,8 @@
     .bottom-conclusion { max-width: 740px; margin-top: 26px; padding: 17px 19px; border: 1px solid #d7ddd4; border-radius: 9px; background: #e8eee7; }
     .bottom-conclusion .section-kicker { margin-bottom: 6px; }
     .bottom-conclusion p { margin: 0; color: #35463b; font-size: 13px; line-height: 1.9; }
-    .question-stepper { max-width: 740px; display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 14px; padding-top: 14px; border-top: 1px solid #dcd8cd; }
-    .step-label { color: #8a9088; font-size: 10px; }
-    .step-button { display: inline-flex; align-items: center; gap: 12px; max-width: 75%; padding: 10px 13px; border: 1px solid #d3dacf; border-radius: 8px; background: #f7f7f1; color: #315b48; text-align: left; cursor: pointer; transition: background .15s ease, transform .15s ease; }
+    .question-stepper { flex: 0 0 auto; width: 100%; max-width: 740px; display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 12px; padding-top: 12px; border-top: 1px solid #dcd8cd; }
+    .step-button { flex: 1 1 0; min-width: 0; display: inline-flex; align-items: center; gap: 12px; max-width: calc(50% - 8px); padding: 10px 13px; border: 1px solid #d3dacf; border-radius: 8px; background: #f7f7f1; color: #315b48; text-align: left; cursor: pointer; transition: background .15s ease, transform .15s ease; }
     .step-button:hover:not(:disabled) { background: #e5ece4; transform: translateY(-1px); }
     .step-button:disabled { cursor: default; opacity: .45; }
     .step-copy { display: grid; gap: 2px; }
@@ -113,7 +115,7 @@
     .step-arrow { font-size: 18px; }
 
     /* English and annotations */
-    .source-pane { min-width: 0; min-height: 0; display: grid; grid-template-rows: minmax(0, 1.18fr) minmax(250px, .92fr); background: #f0eee8; border-left: 1px solid #e2ded5; }
+    .source-pane { min-width: 0; min-height: 0; height: 100%; display: grid; grid-template-rows: minmax(0, 1fr) minmax(0, .38fr); overflow: hidden; background: #f0eee8; border-left: 1px solid #e2ded5; }
     .transcript { min-height: 0; overflow-y: auto; padding: 27px clamp(20px, 2vw, 34px) 24px; scrollbar-color: #d7d3c9 transparent; }
     .source-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 23px; }
     .source-heading h2 { margin: 5px 0 0; color: #4a554d; font: 500 17px/1.4 Georgia, "Noto Serif SC", "Songti SC", serif; }
@@ -164,10 +166,10 @@
       .year-list { display: flex; width: max-content; padding: 0; }
       .year-button { display: inline-block; width: 48px; height: 32px; margin: 0 2px; }
       .question-nav { display: none; }
-      .analysis-pane { overflow: visible; padding: 25px 22px 34px; }
-      .source-pane { min-height: 900px; grid-template-rows: auto auto; }
-      .transcript { overflow: visible; padding: 25px 22px; }
-      .annotation-panel { overflow: visible; padding: 20px 22px 30px; }
+      .analysis-pane { height: 760px; overflow: hidden; padding: 25px 22px 18px; }
+      .source-pane { height: 900px; min-height: 900px; grid-template-rows: minmax(0, 1fr) minmax(0, .45fr); }
+      .transcript { overflow-y: auto; padding: 25px 22px; }
+      .annotation-panel { overflow-y: auto; padding: 20px 22px 30px; }
       .note-grid { grid-template-columns: 1fr; }
       .english { font-size: 16px; }
       h1 { font-size: 29px; }
@@ -177,9 +179,9 @@
     .download-links { display:flex; gap:8px; flex-wrap:wrap; margin-top:16px; }
     .download-link { display:inline-flex; align-items:center; gap:7px; padding:7px 10px; border:1px solid #d9ddd5; border-radius:7px; color:#37604a; background:#faf9f4; text-decoration:none; font-size:10px; }
     .download-link:hover { background:#e9efe8; }
-    .utility-stack { height:54px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:0; }
-    .utility-stack .download-trigger { width:31px; height:28px; }
-    .utility-stack .icon-button { height:23px; padding:0 5px; line-height:22px; }
+    .utility-stack { height:34px; display:flex; flex-direction:row; align-items:center; justify-content:center; gap:8px; }
+    .utility-stack .download-trigger { width:34px; height:34px; }
+    .utility-stack .icon-button { height:34px; min-width:34px; padding:0 7px; line-height:32px; }
     .download-menu { position:relative; }
     .download-trigger { width:34px; height:34px; display:grid; place-items:center; padding:0; border:1px solid #d9ddd5; border-radius:8px; background:#faf9f4; color:#496254; cursor:pointer; }
     .download-trigger:hover,.download-trigger[aria-expanded="true"] { background:#e9efe8; border-color:#cdd8ce; }
@@ -263,9 +265,8 @@
       </aside>
       <nav class="question-nav" aria-label="年度问题导航">
         <div class="nav-header">
-          <div class="eyebrow">Annual meeting</div>
           <div class="nav-year">1998</div>
-          <div class="nav-meeting">伯克希尔·哈撒韦股东大会</div>
+          <div class="nav-quote"><blockquote>“生命的秘密是弱竞争。”</blockquote><cite>查理·芒格 · 1998 年股东大会</cite></div>
         </div>
         <div class="session-tabs" role="tablist" aria-label="会议场次">
           <button class="session-tab active" role="tab" data-session="morning" aria-selected="true">上午场</button>
@@ -421,14 +422,14 @@
       const sessionName=state.session==='morning'?'上午场':'下午场';
       $('#crumbQuestion').textContent=`1998 · ${sessionName} · 第 ${q.number} 节`;
       const analysisPane=$('#analysisPane');
-      analysisPane.innerHTML=`<div class="analysis-meta"><span>中文拆解</span><span class="dot"></span><span>现场问题 · 回答依据 · 推理过程</span></div><h1>${esc(q.title)}</h1><hr class="rule"><div class="analysis-content">${renderMarkdown(q.markdown)}</div><nav class="question-stepper" aria-label="问题切换"><span class="step-label">继续阅读</span>${stepButton(-1,'上一个问题')} ${stepButton(1,'下一个问题')}</nav>`;
+      analysisPane.innerHTML=`<div class="analysis-scroll"><div class="analysis-meta"><span>中文拆解</span><span class="dot"></span><span>现场问题 · 回答依据 · 推理过程</span></div><h1>${esc(q.title)}</h1><hr class="rule"><div class="analysis-content">${renderMarkdown(q.markdown)}</div></div><nav class="question-stepper" aria-label="问题切换">${stepButton(-1,'上一个问题')} ${stepButton(1,'下一个问题')}</nav>`;
       const transcript=$('#transcriptPane');
       transcript.innerHTML=`<div class="source-heading"><div><div class="eyebrow">Original transcript</div><h2>${esc(q.sourceTitle||q.title)}</h2><div class="source-title-translation">${esc(q.sourceTitleZh||q.title)}</div></div><span class="line-ref">1998 · ${sessionName} · ${String(q.number).padStart(2,'0')}</span></div>`+
         q.paragraphs.map(p=>`<div class="source-paragraph"><p class="english">${inlineMd(p.english)}</p>${p.chinese?`<p class="translation">${inlineMd(p.chinese.replace(/^中文翻译：/,''))}</p>`:''}</div>`).join('')+
         `<div class="transcript-footer"><span>原始英文实录与逐段中文初译</span><span class="small-dot"></span><span>初译待核对 · 原始 Markdown 可下载</span></div>`;
       const notes=extractNotes(q.markdown);
       $('#annotationPane').innerHTML=`<div class="annotation-header"><div class="annotation-icon">注</div><h3>术语与背景注释</h3><span>${notes.length?`${notes.length} 条`:'阅读提示'}</span></div>${notes.length?notes.map(n=>`<div class="note-card">${renderMarkdown(n)}</div>`).join(''):'<p class="empty-note">本题的背景资料和专业名词解释见左侧中文拆解。需要时可下载 Markdown 查看完整内容。</p>'}`;
-      updateActiveNav(); analysisPane.scrollTop=0; transcript.scrollTop=0; $('#annotationPane').scrollTop=0;
+      updateActiveNav(); analysisPane.querySelector('.analysis-scroll').scrollTop=0; transcript.scrollTop=0; $('#annotationPane').scrollTop=0;
       history.replaceState(null,'',`#1998-${state.session==='morning'?'am':'pm'}-${q.number}`);
       analysisPane.querySelectorAll('[data-step]').forEach(btn=>btn.addEventListener('click',()=>{const next=findAdjacent(Number(btn.dataset.step));if(next)selectQuestion(next.session,next.number);}));
     }
