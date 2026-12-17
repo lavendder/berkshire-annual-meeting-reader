@@ -295,7 +295,8 @@
   <script>
     const yearFiles = {
       1998: { transcript: 'annual_meeting/1998_Annual_Meeting.md', analysis: 'annual_meeting/1998_股东大会精译与拆解.md' },
-      1999: { transcript: 'annual_meeting/1999_Annual_Meeting.md', analysis: 'annual_meeting/1999_股东大会精译与拆解.md' }
+      1999: { transcript: 'annual_meeting/1999_Annual_Meeting.md', analysis: 'annual_meeting/1999_股东大会精译与拆解.md' },
+      2000: { transcript: 'annual_meeting/2000_Annual_Meeting.md', analysis: 'annual_meeting/2000_股东大会精译与拆解.md' }
     };
     const state = { year: 1998, questions: { morning: [], afternoon: [] }, session: 'morning', question: null };
     const $ = (selector) => document.querySelector(selector);
@@ -340,10 +341,10 @@
       const blocks = splitBlocks(text);
       for (let i=0; i<blocks.length; i++) {
         const block = blocks[i];
-        if (/^Morning session$/i.test(block)) { session='morning'; current=null; continue; }
-        if (/^Afternoon session$/i.test(block)) { session='afternoon'; current=null; continue; }
+        if (/^\*{0,2}Morning session\*{0,2}$/i.test(block)) { session='morning'; current=null; continue; }
+        if (/^\*{0,2}Afternoon session\*{0,2}$/i.test(block)) { session='afternoon'; current=null; continue; }
         if (!session) continue;
-        const heading = block.match(/^(\d+)\.\s*(.+)$/);
+        const heading = block.match(/^\*\*(\d+)\.\s*(.+?)\*\*$/) || block.match(/^(\d+)\.\s*(.+)$/);
         if (heading && !block.includes('\n')) {
           current = { number:Number(heading[1]), sourceTitle:heading[2], sourceTitleZh:'', paragraphs:[] };
           result[session].push(current);
