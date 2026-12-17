@@ -4,10 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f4f1e9">
-  <meta name="description" content="伯克希尔年度股东大会阅读预览：按年份和问题浏览中文拆解、英文现场实录与术语注释。">
-  <meta property="og:title" content="年度股东大会 · 阅读预览">
-  <meta property="og:description" content="按问题阅读中文拆解、英文现场实录与背景注释。">
-  <title>阅读预览 · 年度股东大会</title>
+  <meta name="description" content="阅读1998年伯克希尔·哈撒韦股东大会英文原文、逐段中文翻译与逐题中文拆解，了解沃伦·巴菲特和查理·芒格的投资思想与判断依据。">
+  <meta property="og:title" content="1998 巴菲特股东大会中文翻译与拆解｜伯克希尔原文">
+  <meta property="og:description" content="伯克希尔·哈撒韦年度股东大会英文实录、中文翻译和逐题拆解，读懂奥马哈先知的智慧。">
+  <meta property="og:url" content="https://lavendder.github.io/berkshire-annual-meeting-reader/">
+  <meta property="og:type" content="website">
+  <link rel="canonical" href="https://lavendder.github.io/berkshire-annual-meeting-reader/">
+  <title>1998 巴菲特股东大会中文翻译与拆解｜伯克希尔原文</title>
   <style>
     :root {
       color-scheme: light;
@@ -273,7 +276,7 @@
           <button class="session-tab" role="tab" data-session="afternoon" aria-selected="false">下午场</button>
         </div>
         <div class="nav-list" id="questionList"><div class="nav-loading">正在载入问题目录…</div></div>
-        <div class="nav-footnote">按会议原始顺序阅读。英文实录逐段附中文翻译；中文拆解说明问题、依据与推理过程。</div>
+        <div class="nav-footnote">1998 年巴菲特股东大会中文翻译与英文原文，按问题阅读逐题中文拆解、回答依据和推理过程。</div>
       </nav>
       <article class="analysis-pane" id="analysisPane" aria-label="中文问题拆解">
         <div class="analysis-meta"><span>中文拆解</span><span class="dot"></span><span>现场问答 · 依据 · 背景补充</span></div>
@@ -449,7 +452,7 @@
         if(source[session].length!==analysis[session].length)throw new Error(`${session} 场原文与中文拆解节数不一致：${source[session].length} / ${analysis[session].length}`);
         state.questions[session]=source[session].map((q,i)=>({...q,...analysis[session][i]}));
       }
-      document.title='伯克希尔·哈撒韦年度股东大会 · 阅读页';
+      document.title='1998 巴菲特股东大会中文翻译与拆解｜伯克希尔原文';
       const years=[1985,1986,1987,...Array.from({length:31},(_,i)=>1994+i)];
       for(const year of years){const b=document.createElement('button');b.className=`year-button ${year===1998?'active':'pending'}`;b.textContent=year;b.title=year===1998?'1998 年完整会议': '其他年份将在后续核对后接入';if(year===1998)b.setAttribute('aria-current','page');else b.addEventListener('click',()=>showToast('其他年份将在逐年核对后接入。'));$('#yearList').appendChild(b);}
       document.querySelectorAll('.session-tab').forEach(b=>b.addEventListener('click',()=>{const session=b.dataset.session;selectQuestion(session,state.questions[session][0].number);}));
