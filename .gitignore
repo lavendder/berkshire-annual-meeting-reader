@@ -1,0 +1,4 @@
+# Keep the full local library available, but publish only the reviewed year.
+/annual_meeting/*
+!/annual_meeting/1998_Annual_Meeting.md
+!/annual_meeting/1998_股东大会精译与拆解.md

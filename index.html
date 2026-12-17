@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f1e9">
+  <meta name="description" content="伯克希尔年度股东大会阅读预览：按年份和问题浏览中文拆解、英文现场实录与术语注释。">
+  <meta property="og:title" content="年度股东大会 · 阅读预览">
+  <meta property="og:description" content="按问题阅读中文拆解、英文现场实录与背景注释。">
+  <title>阅读预览 · 年度股东大会</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17201d;
+      --muted: #7c827c;
+      --paper: #f4f1e9;
+      --paper-deep: #e9e5db;
+      --line: #dfdbd0;
+      --green: #315d4c;
+      --green-light: #e4ece6;
+      --rail: #202c27;
+      --rail-muted: #a9b4ac;
+      --white: #fbfaf7;
+      --shadow: 0 12px 36px rgb(34 40 35 / 7%);
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+    body {
+      overflow: hidden;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      font-size: 14px;
+      line-height: 1.65;
+    }
+    button { font: inherit; }
+    .app { height: 100%; display: flex; flex-direction: column; }
+    .topbar {
+      height: 62px; flex: 0 0 62px; display: flex; align-items: center; gap: 16px;
+      padding: 0 24px; background: #fbfaf7; border-bottom: 1px solid var(--line);
+    }
+    .brand-mark { width: 28px; height: 28px; border-radius: 9px; display: grid; place-items: center; background: var(--green); color: white; font: 700 14px Georgia, serif; }
+    .brand { font-size: 13px; font-weight: 650; letter-spacing: .02em; white-space: nowrap; }
+    .top-separator { height: 22px; width: 1px; background: var(--line); }
+    .crumb { color: var(--muted); font-size: 12px; }
+    .crumb strong { color: #3e4942; font-weight: 600; }
+    .catchphrase { margin-left: 22px; color: #8b9189; font: italic 11px/1.3 Georgia, "Times New Roman", serif; white-space: nowrap; }
+    .top-spacer { flex: 1; }
+    .preview-pill { border: 1px solid #d9dfd8; background: #f1f5f1; color: var(--green); border-radius: 99px; padding: 4px 10px; font-size: 11px; letter-spacing: .04em; }
+    .search-button, .icon-button { border: 0; background: transparent; color: #657067; cursor: pointer; padding: 7px; border-radius: 8px; }
+    .search-button:hover, .icon-button:hover { background: #f0eee8; }
+    .layout { display: grid; grid-template-columns: 72px 236px minmax(0, 1.35fr) minmax(0, 1fr); min-height: 0; flex: 1; }
+
+    /* Year rail */
+    .year-rail { min-height: 0; display: flex; flex-direction: column; align-items: center; background: var(--rail); color: white; }
+    .rail-label { padding: 17px 0 9px; color: #839087; font-size: 9px; letter-spacing: .2em; writing-mode: vertical-rl; transform: rotate(180deg); }
+    .year-list { width: 100%; overflow-y: auto; scrollbar-width: none; padding: 8px 0 18px; }
+    .year-list::-webkit-scrollbar { display: none; }
+    .year-button { width: 52px; height: 34px; margin: 2px auto; border: 0; border-radius: 8px; display: block; background: transparent; color: var(--rail-muted); font-size: 11px; letter-spacing: -.02em; cursor: pointer; }
+    .year-button:hover { background: #2d3a33; color: white; }
+    .year-button.active { background: #dbe6dc; color: #234633; font-weight: 700; }
+    .year-button.pending { opacity: .5; }
+    .rail-bottom { margin-top: auto; padding: 12px 0 16px; color: #839087; font-size: 9px; writing-mode: vertical-rl; letter-spacing: .12em; }
+
+    /* Question navigation */
+    .question-nav { min-width: 0; min-height: 0; display: flex; flex-direction: column; background: #efede6; border-right: 1px solid var(--line); }
+    .nav-header { padding: 26px 20px 17px; border-bottom: 1px solid #e1ddd3; }
+    .eyebrow { color: #858b83; font-size: 10px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
+    .nav-year { margin-top: 4px; font: 500 31px/1.1 Georgia, "Times New Roman", serif; letter-spacing: -.04em; color: #26342c; }
+    .nav-meeting { margin-top: 8px; color: #737b73; font-size: 11px; }
+    .session-tabs { display: flex; gap: 6px; padding: 14px 16px 8px; }
+    .session-tab { padding: 5px 9px; border: 1px solid transparent; background: transparent; color: #788078; border-radius: 6px; font-size: 11px; cursor: pointer; }
+    .session-tab.active { background: #fffefa; border-color: #e2dfd6; color: var(--green); font-weight: 650; box-shadow: 0 2px 6px rgb(30 40 30 / 4%); }
+    .nav-list { min-height: 0; overflow-y: auto; padding: 8px 10px 20px; }
+    .nav-group-title { padding: 8px 10px 6px; color: #969a92; font-size: 9px; font-weight: 700; letter-spacing: .16em; }
+    .question-link { width: 100%; display: flex; align-items: flex-start; gap: 9px; text-align: left; padding: 9px 10px; margin: 2px 0; border: 0; border-radius: 7px; background: transparent; color: #59635b; line-height: 1.45; font-size: 11px; cursor: pointer; }
+    .question-link:hover { background: #e7e5dd; color: #24352b; }
+    .question-link.active { background: #dfe8df; color: #264a37; font-weight: 650; }
+    .question-number { min-width: 20px; color: #92978f; font: 11px Georgia, serif; }
+    .question-link.active .question-number { color: #3e7659; }
+    .nav-footnote { margin: auto 18px 16px; padding-top: 12px; border-top: 1px solid #dfdcd2; color: #8b9189; font-size: 10px; line-height: 1.5; }
+
+    /* Chinese analysis */
+    .analysis-pane { min-width: 0; min-height: 0; overflow-y: auto; background: var(--paper); padding: 36px clamp(34px, 3.1vw, 58px) 56px; scrollbar-color: #c9c5b9 transparent; }
+    .analysis-meta { display: flex; align-items: center; gap: 8px; color: #758078; font-size: 10px; letter-spacing: .06em; }
+    .analysis-meta .dot { width: 4px; height: 4px; border-radius: 50%; background: #92a495; }
+    h1 { max-width: 700px; margin: 19px 0 20px; color: #202d25; font: 500 clamp(28px, 2.4vw, 38px)/1.28 Georgia, "Noto Serif SC", "Songti SC", serif; letter-spacing: -.035em; }
+    .dek { max-width: 720px; color: #566159; font-size: 15px; line-height: 1.95; }
+    .rule { height: 1px; border: 0; background: #dcd8cd; margin: 23px 0; }
+    .analysis-section { margin: 0 0 22px; }
+    .section-kicker { display: flex; align-items: center; gap: 8px; margin: 0 0 9px; color: #315b48; font-size: 11px; font-weight: 750; letter-spacing: .07em; }
+    .section-kicker::before { content: ""; width: 16px; height: 1px; background: #76927e; }
+    .analysis-section p { max-width: 740px; margin: 0 0 12px; color: #3f4942; font-size: 14px; line-height: 2; }
+    .logic-chain { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 14px 0 18px; padding: 12px 13px; border: 1px solid #dce4dc; border-radius: 8px; background: #eaf0e9; color: #365341; font-size: 10px; }
+    .logic-chain span { white-space: nowrap; }
+    .logic-chain b { color: #91a093; font-size: 11px; font-weight: 400; }
+    .case-subhead { margin: 19px 0 7px; color: #2a4133; font: 600 15px/1.45 Georgia, "Noto Serif SC", "Songti SC", serif; }
+    .case-quote { max-width: 740px; margin: 15px 0 18px; padding: 13px 16px; border-left: 2px solid #8ba48f; background: #eeece4; color: #5d665f; font-size: 12px; line-height: 1.8; }
+    .case-quote strong { color: #355b45; }
+    .source-chip { display: inline-flex; align-items: center; gap: 6px; border: 1px solid #dedbd1; border-radius: 5px; padding: 4px 7px; color: #727b73; font-size: 9px; }
+    .source-chip svg { width: 11px; height: 11px; }
+    .bottom-conclusion { max-width: 740px; margin-top: 26px; padding: 17px 19px; border: 1px solid #d7ddd4; border-radius: 9px; background: #e8eee7; }
+    .bottom-conclusion .section-kicker { margin-bottom: 6px; }
+    .bottom-conclusion p { margin: 0; color: #35463b; font-size: 13px; line-height: 1.9; }
+    .question-stepper { max-width: 740px; display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 14px; padding-top: 14px; border-top: 1px solid #dcd8cd; }
+    .step-label { color: #8a9088; font-size: 10px; }
+    .step-button { display: inline-flex; align-items: center; gap: 12px; max-width: 75%; padding: 10px 13px; border: 1px solid #d3dacf; border-radius: 8px; background: #f7f7f1; color: #315b48; text-align: left; cursor: pointer; transition: background .15s ease, transform .15s ease; }
+    .step-button:hover:not(:disabled) { background: #e5ece4; transform: translateY(-1px); }
+    .step-button:disabled { cursor: default; opacity: .45; }
+    .step-copy { display: grid; gap: 2px; }
+    .step-copy small { color: #879087; font-size: 9px; }
+    .step-copy strong { color: #355341; font-size: 11px; font-weight: 650; }
+    .step-arrow { font-size: 18px; }
+
+    /* English and annotations */
+    .source-pane { min-width: 0; min-height: 0; display: grid; grid-template-rows: minmax(0, 1.18fr) minmax(250px, .92fr); background: #f0eee8; border-left: 1px solid #e2ded5; }
+    .transcript { min-height: 0; overflow-y: auto; padding: 27px clamp(20px, 2vw, 34px) 24px; scrollbar-color: #d7d3c9 transparent; }
+    .source-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 23px; }
+    .source-heading h2 { margin: 5px 0 0; color: #4a554d; font: 500 17px/1.4 Georgia, "Noto Serif SC", "Songti SC", serif; }
+    .source-title-translation { margin-top: 3px; color: #92968e; font-size: 10px; }
+    .line-ref { flex: 0 0 auto; padding: 5px 8px; border: 1px solid #e2dfd6; border-radius: 5px; color: #8a9089; font: 10px/1.2 ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .speaker-block { margin: 0 0 17px; }
+    .speaker { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; color: #758078; font-size: 9px; font-weight: 750; letter-spacing: .1em; }
+    .speaker::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #71917a; }
+    .english { margin: 0; color: #535b55; font: 14px/1.78 Georgia, "Times New Roman", serif; letter-spacing: -.008em; }
+    .english .em { background: linear-gradient(transparent 68%, #e5eadf 68%); }
+    .translation { margin: 5px 0 0 10px; padding-left: 9px; border-left: 1px solid #d8d9d0; color: #7c827a; font-size: 11px; line-height: 1.8; }
+    .transcript-footer { display: flex; align-items: center; gap: 7px; margin-top: 23px; color: #92968e; font-size: 10px; }
+    .transcript-footer .small-dot { width: 3px; height: 3px; border-radius: 50%; background: #a9b3a9; }
+    .annotation-panel { min-height: 0; overflow-y: auto; padding: 17px clamp(20px, 2vw, 34px) 26px; background: #eae8e1; border-top: 1px solid #dedbd2; scrollbar-color: #c9c5b9 transparent; }
+    .annotation-header { display: flex; align-items: center; gap: 10px; margin-bottom: 11px; }
+    .annotation-icon { display: grid; width: 25px; height: 25px; place-items: center; border-radius: 7px; background: #dce7dc; color: #37604a; font-size: 13px; }
+    .annotation-header h3 { margin: 0; color: #33443a; font: 600 13px Georgia, "Noto Serif SC", "Songti SC", serif; }
+    .annotation-header span { margin-left: auto; color: #92958e; font-size: 9px; }
+    .note-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .note-card { padding: 9px 10px; border: 1px solid #dedbd2; border-radius: 7px; background: #f2f0ea; }
+    .note-title { margin-bottom: 4px; color: #355640; font-size: 10px; font-weight: 750; }
+    .note-card p { margin: 0; color: #70766f; font-size: 9.5px; line-height: 1.65; }
+    .background-note { margin-top: 8px; padding: 9px 11px; border-left: 2px solid #b9c6b8; color: #697169; font-size: 10px; line-height: 1.65; }
+    .background-note a { color: #406c52; text-decoration-color: #9cae9f; text-underline-offset: 2px; }
+    .toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 18px); padding: 9px 14px; border: 1px solid #d9ddd7; border-radius: 7px; background: #fbfaf7; color: #47544b; font-size: 11px; box-shadow: var(--shadow); opacity: 0; pointer-events: none; transition: .2s ease; }
+    .toast.show { transform: translate(-50%, 0); opacity: 1; }
+
+    @media (max-width: 1250px) {
+      .layout { grid-template-columns: 62px 205px minmax(0, 1.3fr) minmax(0, 1fr); }
+      .analysis-pane { padding-inline: 34px; }
+      .english { font-size: 13px; }
+      .transcript, .annotation-panel { padding-inline: 20px; }
+    }
+    @media (max-width: 980px) {
+      body { overflow: auto; }
+      .layout { min-height: calc(100vh - 62px); grid-template-columns: 58px 205px minmax(0, 1fr); grid-template-rows: minmax(600px, auto) minmax(650px, auto); }
+      .year-rail { grid-column: 1; grid-row: 1 / span 2; }
+      .question-nav { grid-column: 2; grid-row: 1 / span 2; }
+      .analysis-pane { grid-column: 3; grid-row: 1; }
+      .source-pane { grid-column: 3; grid-row: 2; }
+    }
+    @media (max-width: 620px) {
+      .topbar { padding: 0 14px; gap: 10px; }
+      .crumb, .top-separator, .search-button, .catchphrase { display: none; }
+      .layout { display: flex; flex-direction: column; min-height: calc(100vh - 62px); }
+      .year-rail { position: sticky; top: 0; z-index: 4; display: block; height: auto; overflow-x: auto; white-space: nowrap; padding: 7px 8px; }
+      .rail-label, .rail-bottom { display: none; }
+      .year-list { display: flex; width: max-content; padding: 0; }
+      .year-button { display: inline-block; width: 48px; height: 32px; margin: 0 2px; }
+      .question-nav { display: none; }
+      .analysis-pane { overflow: visible; padding: 25px 22px 34px; }
+      .source-pane { min-height: 900px; grid-template-rows: auto auto; }
+      .transcript { overflow: visible; padding: 25px 22px; }
+      .annotation-panel { overflow: visible; padding: 20px 22px 30px; }
+      .note-grid { grid-template-columns: 1fr; }
+      .english { font-size: 16px; }
+      h1 { font-size: 29px; }
+    }
+  
+    .source-pane { grid-template-rows: minmax(0, 1fr) minmax(180px, .38fr); }
+    .download-links { display:flex; gap:8px; flex-wrap:wrap; margin-top:16px; }
+    .download-link { display:inline-flex; align-items:center; gap:7px; padding:7px 10px; border:1px solid #d9ddd5; border-radius:7px; color:#37604a; background:#faf9f4; text-decoration:none; font-size:10px; }
+    .download-link:hover { background:#e9efe8; }
+    .analysis-content h2,.analysis-content h3,.analysis-content h4 { color:#2d4436; font-family:Georgia,"Noto Serif SC","Songti SC",serif; }
+    .analysis-content h2 { margin:22px 0 8px; font-size:17px; }
+    .analysis-content h3,.analysis-content h4 { margin:18px 0 7px; font-size:15px; }
+    .analysis-content p { max-width:760px; margin:0 0 13px; color:#3f4942; font-size:14px; line-height:2; }
+    .analysis-content ul,.analysis-content ol { padding-left:22px; color:#3f4942; line-height:1.9; }
+    .analysis-content blockquote { margin:14px 0; padding:10px 14px; border-left:2px solid #8ba48f; background:#eeece4; color:#5d665f; }
+    .analysis-content table { border-collapse:collapse; width:100%; margin:14px 0; font-size:12px; }
+    .analysis-content th,.analysis-content td { border:1px solid #dedbd2; padding:7px 9px; text-align:left; vertical-align:top; }
+    .analysis-content th { background:#eeece4; }
+    .analysis-content a { color:#406c52; }
+    .source-paragraph { margin:0 0 19px; }
+    .source-paragraph .english { white-space:pre-wrap; }
+    .translation { white-space:pre-wrap; }
+    .nav-loading { padding:16px; color:#7c827c; font-size:11px; }
+    .empty-note { color:#7c827a; font-size:11px; line-height:1.8; }
+    .analysis-content .source-citation { margin-top:18px; color:#899087; font-size:11px; }
+    @media(max-width:980px) { .source-pane { grid-template-rows:auto auto; } }
+
+    .source-pane { grid-template-rows: minmax(0, 1fr) minmax(180px, .38fr); }
+    .download-links { display:flex; gap:8px; flex-wrap:wrap; margin-top:16px; }
+    .download-link { display:inline-flex; align-items:center; gap:7px; padding:7px 10px; border:1px solid #d9ddd5; border-radius:7px; color:#37604a; background:#faf9f4; text-decoration:none; font-size:10px; }
+    .download-link:hover { background:#e9efe8; }
+    .analysis-content h2,.analysis-content h3,.analysis-content h4 { color:#2d4436; font-family:Georgia,"Noto Serif SC","Songti SC",serif; }
+    .analysis-content h2 { margin:22px 0 8px; font-size:17px; }
+    .analysis-content h3,.analysis-content h4 { margin:18px 0 7px; font-size:15px; }
+    .analysis-content p { max-width:760px; margin:0 0 13px; color:#3f4942; font-size:14px; line-height:2; }
+    .analysis-content ul,.analysis-content ol { padding-left:22px; color:#3f4942; line-height:1.9; }
+    .analysis-content blockquote { margin:14px 0; padding:10px 14px; border-left:2px solid #8ba48f; background:#eeece4; color:#5d665f; }
+    .analysis-content table { border-collapse:collapse; width:100%; margin:14px 0; font-size:12px; }
+    .analysis-content th,.analysis-content td { border:1px solid #dedbd2; padding:7px 9px; text-align:left; vertical-align:top; }
+    .analysis-content th { background:#eeece4; }
+    .analysis-content a { color:#406c52; }
+    .source-paragraph { margin:0 0 19px; }
+    .source-paragraph .english { white-space:pre-wrap; }
+    .translation { white-space:pre-wrap; }
+    .nav-loading { padding:16px; color:#7c827c; font-size:11px; }
+    .empty-note { color:#7c827a; font-size:11px; line-height:1.8; }
+    .analysis-content .source-citation { margin-top:18px; color:#899087; font-size:11px; }
+    @media(max-width:980px) { .source-pane { grid-template-rows:auto auto; } }
+</style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand-mark">B</div>
+      <div class="brand">伯克希尔·哈撒韦年度股东大会</div>
+      <div class="top-separator"></div>
+      <div class="crumb">年会问答　/　<strong id="crumbQuestion">正在载入 1998 年实录…</strong></div>
+      <div class="catchphrase">Charlie, what do you think? — “Nothing to add.”</div>
+      <div class="top-spacer"></div>
+      <span class="preview-pill">1998 年完整首版</span>
+      <button class="icon-button" id="typeToggle" aria-label="调整字号">Aa</button>
+    </header>
+    <main class="layout">
+      <aside class="year-rail" aria-label="选择年份">
+        <div class="rail-label">MEETING YEAR</div>
+        <div class="year-list" id="yearList"></div>
+        <div class="rail-bottom">BERKSHIRE · ARCHIVE</div>
+      </aside>
+      <nav class="question-nav" aria-label="年度问题导航">
+        <div class="nav-header">
+          <div class="eyebrow">Annual meeting</div>
+          <div class="nav-year">1998</div>
+          <div class="nav-meeting">伯克希尔·哈撒韦股东大会</div>
+          <div class="download-links">
+            <a class="download-link" href="annual_meeting/1998_Annual_Meeting.md" download="1998_Annual_Meeting.md">下载中英对照原始实录 ↓</a>
+            <a class="download-link" href="annual_meeting/1998_股东大会精译与拆解.md" download="1998_股东大会精译与拆解.md">下载中文拆解 ↓</a>
+          </div>
+        </div>
+        <div class="session-tabs" role="tablist" aria-label="会议场次">
+          <button class="session-tab active" role="tab" data-session="morning" aria-selected="true">上午场</button>
+          <button class="session-tab" role="tab" data-session="afternoon" aria-selected="false">下午场</button>
+        </div>
+        <div class="nav-list" id="questionList"><div class="nav-loading">正在载入问题目录…</div></div>
+        <div class="nav-footnote">按会议原始顺序阅读。英文实录逐段附中文翻译；中文拆解说明问题、依据与推理过程。</div>
+      </nav>
+      <article class="analysis-pane" id="analysisPane" aria-label="中文问题拆解">
+        <div class="analysis-meta"><span>中文拆解</span><span class="dot"></span><span>现场问答 · 依据 · 背景补充</span></div>
+        <h1>正在载入 1998 年会议内容…</h1>
+      </article>
+      <section class="source-pane" id="sourcePane" aria-label="英文原文及中文翻译">
+        <div class="transcript" id="transcriptPane"><div class="nav-loading">正在载入英文实录与中文翻译…</div></div>
+        <aside class="annotation-panel" id="annotationPane" aria-label="术语和背景注释">
+          <div class="annotation-header"><div class="annotation-icon">注</div><h3>术语与背景注释</h3></div>
+          <p class="empty-note">正在载入本题背景资料…</p>
+        </aside>
+      </section>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script>
+    const files = {
+      transcript: 'annual_meeting/1998_Annual_Meeting.md',
+      analysis: 'annual_meeting/1998_股东大会精译与拆解.md'
+    };
+    const state = { questions: { morning: [], afternoon: [] }, session: 'morning', question: null };
+    const $ = (selector) => document.querySelector(selector);
+    const esc = (s) => s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+    function inlineMd(s) {
+      const links = [];
+      s = s.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_,label,url) => {
+        const safe = /^(https?:|#|\.\/|\.\.\/)/i.test(url) ? url : '#';
+        links.push(`<a href="${esc(safe)}">${esc(label)}</a>`);
+        return `@@LINK${links.length-1}@@`;
+      });
+      s = esc(s).replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\*(.+?)\*/g,'<em>$1</em>');
+      return s.replace(/@@LINK(\d+)@@/g,(_,i)=>links[Number(i)]);
+    }
+    function renderMarkdown(markdown) {
+      const blocks = markdown.replace(/\r/g,'').trim().split(/\n\s*\n/).filter(Boolean);
+      let html = '';
+      for (const block of blocks) {
+        const lines = block.split('\n');
+        if (/^#{2,4} /.test(lines[0])) {
+          const level = Math.min(4, (lines[0].match(/^#+/)[0].length));
+          html += `<h${level}>${inlineMd(lines[0].replace(/^#{2,4} /,''))}</h${level}>`;
+        } else if (lines.every(line => /^\s*[-*]\s+/.test(line))) {
+          html += `<ul>${lines.map(line=>`<li>${inlineMd(line.replace(/^\s*[-*]\s+/,''))}</li>`).join('')}</ul>`;
+        } else if (lines.every(line => /^\s*\d+[.)]\s+/.test(line))) {
+          html += `<ol>${lines.map(line=>`<li>${inlineMd(line.replace(/^\s*\d+[.)]\s+/,''))}</li>`).join('')}</ol>`;
+        } else if (lines.every(line => /^\s*>/.test(line))) {
+          html += `<blockquote>${lines.map(line=>inlineMd(line.replace(/^\s*>\s?/,''))).join('<br>')}</blockquote>`;
+        } else if (lines.length >= 2 && lines.every(line => /^\s*\|/.test(line))) {
+          const rows = lines.filter(line=>!/^\s*\|\s*:?-{3,}/.test(line)).map(line=>line.trim().replace(/^\|/,'').replace(/\|$/,'').split('|').map(c=>c.trim()));
+          if (rows.length) html += `<table><thead><tr>${rows[0].map(c=>`<th>${inlineMd(c)}</th>`).join('')}</tr></thead><tbody>${rows.slice(1).map(row=>`<tr>${row.map(c=>`<td>${inlineMd(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+        } else {
+          html += `<p>${lines.map(inlineMd).join('<br>')}</p>`;
+        }
+      }
+      return html;
+    }
+    function splitBlocks(text) { return text.replace(/\r/g,'').trim().split(/\n\s*\n/).map(s=>s.trim()).filter(Boolean); }
+    function parseTranscript(text) {
+      const result = { morning: [], afternoon: [] };
+      let session = null, current = null;
+      const blocks = splitBlocks(text);
+      for (let i=0; i<blocks.length; i++) {
+        const block = blocks[i];
+        if (/^Morning session$/i.test(block)) { session='morning'; current=null; continue; }
+        if (/^Afternoon session$/i.test(block)) { session='afternoon'; current=null; continue; }
+        if (!session) continue;
+        const heading = block.match(/^(\d+)\.\s*(.+)$/);
+        if (heading && !block.includes('\n') && !block.includes(':')) {
+          current = { number:Number(heading[1]), sourceTitle:heading[2], sourceTitleZh:'', paragraphs:[] };
+          result[session].push(current);
+          const next = blocks[i+1];
+          if (next?.startsWith('中文翻译：')) { current.sourceTitleZh=next.slice('中文翻译：'.length); i++; }
+          continue;
+        }
+        if (!current) continue;
+        let english = block, chinese = '';
+        const next = blocks[i+1];
+        if (next?.startsWith('中文翻译：')) { chinese=next.slice('中文翻译：'.length); i++; }
+        else if (block.startsWith('中文翻译：')) continue;
+        current.paragraphs.push({ english, chinese });
+      }
+      return result;
+    }
+    function parseAnalysis(text) {
+      const result = { morning: [], afternoon: [] };
+      let session = null;
+      const lines = text.replace(/\r/g,'').split('\n');
+      let current = null;
+      for (const line of lines) {
+        if (/^## 上午场/.test(line)) { session='morning'; current=null; continue; }
+        if (/^## 下午场/.test(line)) { session='afternoon'; current=null; continue; }
+        const h = line.match(/^### (\d{1,2})\.\s*(.+)$/);
+        if (h && session) {
+          current = { number:Number(h[1]), title:h[2], markdown:'' };
+          result[session].push(current);
+        } else if (current) current.markdown += line + '\n';
+      }
+      return result;
+    }
+    function showToast(message) {
+      const toast=$('#toast'); toast.textContent=message; toast.classList.add('show');
+      clearTimeout(showToast.timer); showToast.timer=setTimeout(()=>toast.classList.remove('show'),2400);
+    }
+    function currentList() { return state.questions[state.session]; }
+    function renderNav() {
+      const list=$('#questionList');
+      list.innerHTML=`<div class="nav-group-title">${state.session==='morning'?'上午场':'下午场'} · ${state.session==='morning'?'议程与问答':'问答'}</div>`;
+      for (const q of currentList()) {
+        const button=document.createElement('button'); button.className='question-link'; button.dataset.number=q.number;
+        button.innerHTML=`<span class="question-number">${String(q.number).padStart(2,'0')}</span><span>${esc(q.title)}</span>`;
+        button.addEventListener('click',()=>selectQuestion(state.session,q.number)); list.appendChild(button);
+      }
+      updateActiveNav();
+    }
+    function updateActiveNav() {
+      document.querySelectorAll('.question-link').forEach(el=>{
+        const active=Number(el.dataset.number)===state.question?.number;
+        el.classList.toggle('active',active); if(active)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current');
+      });
+      document.querySelectorAll('.session-tab').forEach(el=>{
+        const active=el.dataset.session===state.session; el.classList.toggle('active',active); el.setAttribute('aria-selected',String(active));
+      });
+    }
+    function findAdjacent(delta) {
+      const list=currentList(), index=list.findIndex(q=>q.number===state.question.number);
+      if(index+delta>=0&&index+delta<list.length)return {session:state.session,number:list[index+delta].number};
+      const other=state.session==='morning'?'afternoon':'morning';
+      if(delta>0 && other==='afternoon')return {session:other,number:state.questions[other][0].number};
+      if(delta<0 && other==='morning')return {session:other,number:state.questions[other].at(-1).number};
+      return null;
+    }
+    function extractNotes(markdown) {
+      const blocks=splitBlocks(markdown), notes=[];
+      for(let i=0;i<blocks.length;i++) {
+        if (/术语注释|背景补充|背景资料|背景说明|补充背景/.test(blocks[i])) {
+          let note=blocks[i];
+          if (/^####/.test(blocks[i])) { let j=i+1; while(j<blocks.length&&!/^#{1,4} /.test(blocks[j])&&!/^\[原文/.test(blocks[j])) note+='\n\n'+blocks[j++]; }
+          notes.push(note);
+        }
+      }
+      return notes;
+    }
+    function renderQuestion() {
+      const q=state.question;
+      if(!q)return;
+      const sessionName=state.session==='morning'?'上午场':'下午场';
+      $('#crumbQuestion').textContent=`1998 · ${sessionName} · 第 ${q.number} 节`;
+      const analysisPane=$('#analysisPane');
+      analysisPane.innerHTML=`<div class="analysis-meta"><span>中文拆解</span><span class="dot"></span><span>现场问题 · 回答依据 · 推理过程</span></div><h1>${esc(q.title)}</h1><hr class="rule"><div class="analysis-content">${renderMarkdown(q.markdown)}</div><nav class="question-stepper" aria-label="问题切换"><span class="step-label">继续阅读</span>${stepButton(-1,'上一个问题')} ${stepButton(1,'下一个问题')}</nav><div class="download-links"><a class="download-link" href="${files.transcript}" download="1998_Annual_Meeting.md">下载中英对照原始实录 Markdown ↓</a><a class="download-link" href="${files.analysis}" download="1998_股东大会精译与拆解.md">下载中文拆解 Markdown ↓</a></div>`;
+      const transcript=$('#transcriptPane');
+      transcript.innerHTML=`<div class="source-heading"><div><div class="eyebrow">Original transcript</div><h2>${esc(q.sourceTitle||q.title)}</h2><div class="source-title-translation">${esc(q.sourceTitleZh||q.title)}</div></div><span class="line-ref">1998 · ${sessionName} · ${String(q.number).padStart(2,'0')}</span></div>`+
+        q.paragraphs.map(p=>`<div class="source-paragraph"><p class="english">${inlineMd(p.english)}</p>${p.chinese?`<p class="translation">${inlineMd(p.chinese.replace(/^中文翻译：/,''))}</p>`:''}</div>`).join('')+
+        `<div class="transcript-footer"><span>原始英文实录与逐段中文翻译</span><span class="small-dot"></span><span>原始 Markdown 可下载</span></div>`;
+      const notes=extractNotes(q.markdown);
+      $('#annotationPane').innerHTML=`<div class="annotation-header"><div class="annotation-icon">注</div><h3>术语与背景注释</h3><span>${notes.length?`${notes.length} 条`:'阅读提示'}</span></div>${notes.length?notes.map(n=>`<div class="note-card">${renderMarkdown(n)}</div>`).join(''):'<p class="empty-note">本题的背景资料和专业名词解释见左侧中文拆解。需要时可下载 Markdown 查看完整内容。</p>'}`;
+      updateActiveNav(); analysisPane.scrollTop=0; transcript.scrollTop=0; $('#annotationPane').scrollTop=0;
+      history.replaceState(null,'',`#1998-${state.session==='morning'?'am':'pm'}-${q.number}`);
+      analysisPane.querySelectorAll('[data-step]').forEach(btn=>btn.addEventListener('click',()=>{const next=findAdjacent(Number(btn.dataset.step));if(next)selectQuestion(next.session,next.number);}));
+    }
+    function stepButton(delta,label) {
+      const next=findAdjacent(delta); if(!next)return `<button class="step-button" disabled><span class="step-copy"><small>${label}</small><strong>已到本场边界</strong></span></button>`;
+      const item=state.questions[next.session].find(q=>q.number===next.number);
+      return `<button class="step-button" data-step="${delta}"><span class="step-copy"><small>${label} · ${next.session==='morning'?'上午场':'下午场'}</small><strong>${String(item.number).padStart(2,'0')}. ${esc(item.title)}</strong></span><span class="step-arrow" aria-hidden="true">${delta>0?'→':'←'}</span></button>`;
+    }
+    function selectQuestion(session,number) {
+      state.session=session; state.question=state.questions[session].find(q=>q.number===number);
+      renderNav(); renderQuestion();
+    }
+    async function load() {
+      const [sourceText,analysisText]=await Promise.all(files && [files.transcript,files.analysis].map(url=>fetch(url).then(r=>{if(!r.ok)throw new Error(`无法载入 ${url}`);return r.text();})));
+      const source=parseTranscript(sourceText), analysis=parseAnalysis(analysisText);
+      for(const session of ['morning','afternoon']) {
+        if(source[session].length!==analysis[session].length)throw new Error(`${session} 场原文与中文拆解节数不一致：${source[session].length} / ${analysis[session].length}`);
+        state.questions[session]=source[session].map((q,i)=>({...q,...analysis[session][i]}));
+      }
+      document.title='伯克希尔·哈撒韦年度股东大会 · 阅读页';
+      const years=[1985,1986,1987,...Array.from({length:31},(_,i)=>1994+i)];
+      for(const year of years){const b=document.createElement('button');b.className=`year-button ${year===1998?'active':'pending'}`;b.textContent=year;b.title=year===1998?'1998 年完整会议': '其他年份将在后续核对后接入';if(year===1998)b.setAttribute('aria-current','page');else b.addEventListener('click',()=>showToast('其他年份将在逐年核对后接入。'));$('#yearList').appendChild(b);}
+      document.querySelectorAll('.session-tab').forEach(b=>b.addEventListener('click',()=>{const session=b.dataset.session;selectQuestion(session,state.questions[session][0].number);}));
+      let session='afternoon', number=10;
+      const hash=location.hash.match(/^#1998-(am|pm)-(\d+)$/);
+      if(hash){session=hash[1]==='am'?'morning':'afternoon';number=Number(hash[2]);if(!state.questions[session].some(q=>q.number===number)){session='afternoon';number=10;}}
+      renderNav(); selectQuestion(session,number);
+    }
+    $('#typeToggle').addEventListener('click',()=>{document.body.classList.toggle('large-type');$('#typeToggle').textContent=document.body.classList.contains('large-type')?'A+':'Aa';});
+    const typeStyle=document.createElement('style');typeStyle.textContent='.large-type .analysis-content p,.large-type .english,.large-type .translation{font-size:1.12em!important}';document.head.appendChild(typeStyle);
+    load().catch(error=>{$('#questionList').innerHTML='<p class="nav-loading">1998 年会议资料载入失败。</p>';$('#analysisPane').innerHTML=`<h1>页面载入失败</h1><p>${esc(error.message)}</p>`;$('#transcriptPane').textContent=error.message;});
+  </script>
+</body>
+</html>
