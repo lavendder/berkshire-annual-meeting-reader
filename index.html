@@ -294,6 +294,9 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script>
     const yearFiles = {
+      1985: { transcript: 'annual_meeting/1985_Annual_Meeting_Kingswell.md', analysis: 'annual_meeting/1985_股东大会精译与拆解.md', kind: 'historical' },
+      1986: { transcript: 'annual_meeting/1986_Annual_Meeting_Kingswell.md', analysis: 'annual_meeting/1986_股东大会精译与拆解.md', kind: 'historical' },
+      1987: { transcript: 'annual_meeting/1987_Annual_Meeting_Kingswell.md', analysis: 'annual_meeting/1987_股东大会精译与拆解.md', kind: 'historical' },
       1994: { transcript: 'annual_meeting/1994_Annual_Meeting.md', analysis: 'annual_meeting/1994_股东大会精译与拆解.md' },
       1995: { transcript: 'annual_meeting/1995_Annual_Meeting.md', analysis: 'annual_meeting/1995_股东大会精译与拆解.md' },
       1996: { transcript: 'annual_meeting/1996_Annual_Meeting.md', analysis: 'annual_meeting/1996_股东大会精译与拆解.md' },
@@ -395,7 +398,7 @@
       const lines = text.replace(/\r/g,'').split('\n');
       let current = null;
       for (const line of lines) {
-        if (/^## 上午场|^## 第一部分/.test(line)) { session='morning'; current=null; continue; }
+        if (/^## 上午场|^## 第一部分|^## 历史报道保留的问答/.test(line)) { session='morning'; current=null; continue; }
         if (/^## 下午场|^## 第二部分/.test(line)) { session='afternoon'; current=null; continue; }
         const h = line.match(/^### (\d{1,2})\.\s*(.+)$/);
         if (h && session) {
@@ -431,7 +434,7 @@
       }
       return result;
     }
-    function sessionLabel(session) { return [2020,2021].includes(state.year) ? (session==='morning'?'第一部分':'第二部分') : (session==='morning'?'上午场':'下午场'); }
+    function sessionLabel(session) { return yearFiles[state.year]?.kind==='historical' ? '历史报道摘录' : ([2020,2021].includes(state.year) ? (session==='morning'?'第一部分':'第二部分') : (session==='morning'?'上午场':'下午场')); }
     function currentList() { return state.questions[state.session]; }
     function renderNav() {
       const list=$('#questionList');
@@ -479,9 +482,10 @@
       const analysisPane=$('#analysisPane');
       analysisPane.innerHTML=`<div class="analysis-scroll"><div class="analysis-meta"><span>中文拆解</span><span class="dot"></span><span>现场问题 · 回答依据 · 推理过程</span></div><h1>${esc(q.title)}</h1><hr class="rule"><div class="analysis-content">${renderMarkdown(q.markdown)}</div></div><nav class="question-stepper" aria-label="问题切换">${stepButton(-1,'上一个问题')} ${stepButton(1,'下一个问题')}</nav>`;
       const transcript=$('#transcriptPane');
-      transcript.innerHTML=`<div class="source-heading"><div><div class="eyebrow">Original transcript</div><h2>${esc(q.sourceTitle||q.title)}</h2><div class="source-title-translation">${esc(q.sourceTitleZh||q.title)}</div></div><span class="line-ref">${state.year} · ${sessionName} · ${String(q.number).padStart(2,'0')}</span></div>`+
+      const historical=yearFiles[state.year]?.kind==='historical';
+      transcript.innerHTML=`<div class="source-heading"><div><div class="eyebrow">${historical?'Historical report excerpts':'Original transcript'}</div><h2>${esc(q.sourceTitle||q.title)}</h2><div class="source-title-translation">${esc(q.sourceTitleZh||q.title)}</div></div><span class="line-ref">${state.year} · ${sessionName} · ${String(q.number).padStart(2,'0')}</span></div>`+
         q.paragraphs.map(p=>`<div class="source-paragraph"><p class="english">${inlineMd(p.english)}</p>${p.chinese?`<p class="translation">${inlineMd(p.chinese.replace(/^中文翻译：/,''))}</p>`:''}</div>`).join('')+
-        `<div class="transcript-footer"><span>原始英文实录与逐段中文初译</span><span class="small-dot"></span><span>初译待核对 · 原始 Markdown 可下载</span></div>`;
+        `<div class="transcript-footer"><span>${historical?'英文历史报道摘录与中文翻译':'原始英文实录与逐段中文初译'}</span><span class="small-dot"></span><span>${historical?'并非完整逐字实录 · 来源 Markdown 可下载':'初译待核对 · 原始 Markdown 可下载'}</span></div>`;
       const notes=extractNotes(q.markdown);
       $('#annotationPane').innerHTML=`<div class="annotation-header"><div class="annotation-icon">注</div><h3>术语与背景注释</h3><span>${notes.length?`${notes.length} 条`:'阅读提示'}</span></div>${notes.length?notes.map(n=>`<div class="note-card">${renderMarkdown(n)}</div>`).join(''):'<p class="empty-note">本题的背景资料和专业名词解释见左侧中文拆解。需要时可下载 Markdown 查看完整内容。</p>'}`;
       updateActiveNav(); analysisPane.querySelector('.analysis-scroll').scrollTop=0; transcript.scrollTop=0; $('#annotationPane').scrollTop=0;
@@ -500,7 +504,7 @@
     function setDownloadLinks(year) {
       const files=yearFiles[year];
       const transcript=$('#downloadTranscript'), analysis=$('#downloadAnalysis');
-      transcript.href=files.transcript; transcript.download=`${year}_Annual_Meeting.md`;
+      transcript.href=files.transcript; transcript.download=files.transcript.split('/').pop();
       analysis.href=files.analysis; analysis.download=`${year}_股东大会精译与拆解.md`;
     }
     async function loadYear(year, session='morning', number=null) {
@@ -508,7 +512,10 @@
       if(!files) { showToast('这一年还在核对，完成后会逐年加入。'); return; }
       state.year=year;
       $('#navYear').textContent=year;
-      $('#previewPill').textContent=`${year} 年 · 中英实录与中文拆解`;
+      const historical=files.kind==='historical';
+      $('#previewPill').textContent=historical?`${year} 年 · 历史报道摘录与中文整理`:`${year} 年 · 中英实录与中文拆解`;
+      $('#downloadTranscript').querySelector('strong').textContent=historical?'中英对照报道摘录':'中英对照实录';
+      $('#downloadTranscript').querySelector('small').textContent=historical?'历史报道及逐段中文翻译':'完整英文原文与逐段中文翻译';
       setDownloadLinks(year);
       document.querySelectorAll('.year-button').forEach(b=>{const active=Number(b.textContent)===year;b.classList.toggle('active',active);b.classList.toggle('pending',!active&&!yearFiles[Number(b.textContent)]);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});
       const [sourceText,analysisText]=await Promise.all([files.transcript,files.analysis].map(url=>fetch(url).then(r=>{if(!r.ok)throw new Error(`无法载入 ${url}`);return r.text();})));
@@ -519,9 +526,9 @@
         state.questions[key]=source[key].map((q,i)=>({...q,...analysis[key][i]}));
       }
       document.querySelectorAll('.session-tab').forEach(b=>{b.hidden=state.questions[b.dataset.session].length===0;b.textContent=sessionLabel(b.dataset.session);});
-      document.title=`${year} 巴菲特股东大会中文翻译与拆解｜伯克希尔原文`;
+      document.title=historical?`${year} 巴菲特股东大会历史报道摘录与中文整理｜伯克希尔`:`${year} 巴菲特股东大会中文翻译与拆解｜伯克希尔原文`;
       const description=document.querySelector('meta[name="description"]');
-      if(description)description.content=`${year} 年伯克希尔·哈撒韦股东大会英文原文、逐段中文翻译与逐题中文拆解，了解沃伦·巴菲特和查理·芒格的投资判断。`;
+      if(description)description.content=historical?`${year} 年伯克希尔·哈撒韦股东大会历史报道摘录及中文整理，资料并非完整逐字实录。`:`${year} 年伯克希尔·哈撒韦股东大会英文原文、逐段中文翻译与逐题中文拆解，了解沃伦·巴菲特和查理·芒格的投资判断。`;
       $('#crumbQuestion').textContent=`${year} · 正在载入问题`;
       if(!number) number=state.questions[session][0]?.number;
       if(!state.questions[session].some(q=>q.number===number)){session='morning';number=state.questions.morning[0]?.number;}
@@ -529,7 +536,7 @@
     }
     function initialize() {
       const years=[1985,1986,1987,...Array.from({length:31},(_,i)=>1994+i)];
-      for(const year of years){const b=document.createElement('button');b.className=`year-button ${yearFiles[year]?'':'pending'}`;b.textContent=year;b.title=yearFiles[year]?`${year} 年完整会议`:'后续年份核对中';b.addEventListener('click',()=>{const y=Number(b.textContent);if(!yearFiles[y]){showToast('这一年还在核对，完成后会逐年加入。');return;}loadYear(y,'morning');});$('#yearList').appendChild(b);}
+      for(const year of years){const b=document.createElement('button');b.className=`year-button ${yearFiles[year]?'':'pending'}`;b.textContent=year;b.title=yearFiles[year]?.kind==='historical'?`${year} 年历史报道选编，非完整实录`:yearFiles[year]?`${year} 年会议资料`:'后续年份核对中';b.addEventListener('click',()=>{const y=Number(b.textContent);if(!yearFiles[y]){showToast('这一年还在核对，完成后会逐年加入。');return;}loadYear(y,'morning');});$('#yearList').appendChild(b);}
       document.querySelectorAll('.session-tab').forEach(b=>b.addEventListener('click',()=>{const session=b.dataset.session;selectQuestion(session,state.questions[session][0].number);}));
       const hash=location.hash.match(/^#(\d{4})-(am|pm)-(\d+)$/);
       let year=hash&&yearFiles[Number(hash[1])]?Number(hash[1]):1998;

@@ -1,5 +1,11 @@
 # Keep the full local library available, but publish only the reviewed year.
 /annual_meeting/*
+!/annual_meeting/1985_Annual_Meeting_Kingswell.md
+!/annual_meeting/1985_股东大会精译与拆解.md
+!/annual_meeting/1986_Annual_Meeting_Kingswell.md
+!/annual_meeting/1986_股东大会精译与拆解.md
+!/annual_meeting/1987_Annual_Meeting_Kingswell.md
+!/annual_meeting/1987_股东大会精译与拆解.md
 !/annual_meeting/1998_Annual_Meeting.md
 !/annual_meeting/1998_股东大会精译与拆解.md
 !/annual_meeting/1999_Annual_Meeting.md
