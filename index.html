@@ -177,6 +177,18 @@
     .download-links { display:flex; gap:8px; flex-wrap:wrap; margin-top:16px; }
     .download-link { display:inline-flex; align-items:center; gap:7px; padding:7px 10px; border:1px solid #d9ddd5; border-radius:7px; color:#37604a; background:#faf9f4; text-decoration:none; font-size:10px; }
     .download-link:hover { background:#e9efe8; }
+    .download-menu { position:relative; }
+    .download-trigger { width:34px; height:34px; display:grid; place-items:center; padding:0; border:1px solid #d9ddd5; border-radius:8px; background:#faf9f4; color:#496254; cursor:pointer; }
+    .download-trigger:hover,.download-trigger[aria-expanded="true"] { background:#e9efe8; border-color:#cdd8ce; }
+    .download-trigger svg { width:18px; height:18px; }
+    .download-trigger:focus-visible,.download-option:focus-visible { outline:2px solid #64836c; outline-offset:2px; }
+    .download-menu-panel { position:absolute; z-index:20; top:calc(100% + 9px); right:0; width:260px; padding:6px; border:1px solid #dfdbd0; border-radius:10px; background:#fbfaf7; box-shadow:0 12px 30px rgb(34 40 35 / 14%); }
+    .download-menu-panel[hidden] { display:none !important; }
+    .download-option { display:block; padding:10px 11px; border-radius:7px; color:#33443a; text-decoration:none; }
+    .download-option:hover { background:#edf1ea; }
+    .download-option strong,.download-option small { display:block; }
+    .download-option strong { font-size:12px; font-weight:650; }
+    .download-option small { margin-top:3px; color:#828981; font-size:10px; }
     .analysis-content h2,.analysis-content h3,.analysis-content h4 { color:#2d4436; font-family:Georgia,"Noto Serif SC","Songti SC",serif; }
     .analysis-content h2 { margin:22px 0 8px; font-size:17px; }
     .analysis-content h3,.analysis-content h4 { margin:18px 0 7px; font-size:15px; }
@@ -198,7 +210,6 @@
     .source-pane { grid-template-rows: minmax(0, 1fr) minmax(180px, .38fr); }
     .download-links { display:flex; gap:8px; flex-wrap:wrap; margin-top:16px; }
     .download-link { display:inline-flex; align-items:center; gap:7px; padding:7px 10px; border:1px solid #d9ddd5; border-radius:7px; color:#37604a; background:#faf9f4; text-decoration:none; font-size:10px; }
-    .download-link:hover { background:#e9efe8; }
     .analysis-content h2,.analysis-content h3,.analysis-content h4 { color:#2d4436; font-family:Georgia,"Noto Serif SC","Songti SC",serif; }
     .analysis-content h2 { margin:22px 0 8px; font-size:17px; }
     .analysis-content h3,.analysis-content h4 { margin:18px 0 7px; font-size:15px; }
@@ -228,6 +239,15 @@
       <div class="catchphrase">Charlie, what do you think? — “Nothing to add.”</div>
       <div class="top-spacer"></div>
       <span class="preview-pill">1998 年首版 · 译文待校</span>
+      <div class="download-menu">
+        <button class="download-trigger" id="downloadToggle" type="button" aria-label="下载资料" aria-haspopup="menu" aria-expanded="false" aria-controls="downloadMenu" title="下载资料">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.75v9.1m0 0 3.25-3.3M10 11.85 6.75 8.55M3.25 13.5v2.25c0 .55.45 1 1 1h11.5c.55 0 1-.45 1-1V13.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="download-menu-panel" id="downloadMenu" role="menu" aria-label="选择下载文件" hidden>
+          <a class="download-option" role="menuitem" href="annual_meeting/1998_Annual_Meeting.md" download="1998_Annual_Meeting.md"><strong>中英对照实录</strong><small>完整英文原文与逐段中文翻译</small></a>
+          <a class="download-option" role="menuitem" href="annual_meeting/1998_股东大会精译与拆解.md" download="1998_股东大会精译与拆解.md"><strong>中文拆解</strong><small>问题、回答依据与背景分析</small></a>
+        </div>
+      </div>
       <button class="icon-button" id="typeToggle" aria-label="调整字号">Aa</button>
     </header>
     <main class="layout">
@@ -241,10 +261,6 @@
           <div class="eyebrow">Annual meeting</div>
           <div class="nav-year">1998</div>
           <div class="nav-meeting">伯克希尔·哈撒韦股东大会</div>
-          <div class="download-links">
-            <a class="download-link" href="annual_meeting/1998_Annual_Meeting.md" download="1998_Annual_Meeting.md">下载中英对照原始实录 ↓</a>
-            <a class="download-link" href="annual_meeting/1998_股东大会精译与拆解.md" download="1998_股东大会精译与拆解.md">下载中文拆解 ↓</a>
-          </div>
         </div>
         <div class="session-tabs" role="tablist" aria-label="会议场次">
           <button class="session-tab active" role="tab" data-session="morning" aria-selected="true">上午场</button>
@@ -400,7 +416,7 @@
       const sessionName=state.session==='morning'?'上午场':'下午场';
       $('#crumbQuestion').textContent=`1998 · ${sessionName} · 第 ${q.number} 节`;
       const analysisPane=$('#analysisPane');
-      analysisPane.innerHTML=`<div class="analysis-meta"><span>中文拆解</span><span class="dot"></span><span>现场问题 · 回答依据 · 推理过程</span></div><h1>${esc(q.title)}</h1><hr class="rule"><div class="analysis-content">${renderMarkdown(q.markdown)}</div><nav class="question-stepper" aria-label="问题切换"><span class="step-label">继续阅读</span>${stepButton(-1,'上一个问题')} ${stepButton(1,'下一个问题')}</nav><div class="download-links"><a class="download-link" href="${files.transcript}" download="1998_Annual_Meeting.md">下载中英对照原始实录 Markdown ↓</a><a class="download-link" href="${files.analysis}" download="1998_股东大会精译与拆解.md">下载中文拆解 Markdown ↓</a></div>`;
+      analysisPane.innerHTML=`<div class="analysis-meta"><span>中文拆解</span><span class="dot"></span><span>现场问题 · 回答依据 · 推理过程</span></div><h1>${esc(q.title)}</h1><hr class="rule"><div class="analysis-content">${renderMarkdown(q.markdown)}</div><nav class="question-stepper" aria-label="问题切换"><span class="step-label">继续阅读</span>${stepButton(-1,'上一个问题')} ${stepButton(1,'下一个问题')}</nav>`;
       const transcript=$('#transcriptPane');
       transcript.innerHTML=`<div class="source-heading"><div><div class="eyebrow">Original transcript</div><h2>${esc(q.sourceTitle||q.title)}</h2><div class="source-title-translation">${esc(q.sourceTitleZh||q.title)}</div></div><span class="line-ref">1998 · ${sessionName} · ${String(q.number).padStart(2,'0')}</span></div>`+
         q.paragraphs.map(p=>`<div class="source-paragraph"><p class="english">${inlineMd(p.english)}</p>${p.chinese?`<p class="translation">${inlineMd(p.chinese.replace(/^中文翻译：/,''))}</p>`:''}</div>`).join('')+
@@ -436,6 +452,22 @@
       if(hash){session=hash[1]==='am'?'morning':'afternoon';number=Number(hash[2]);if(!state.questions[session].some(q=>q.number===number)){session='afternoon';number=10;}}
       renderNav(); selectQuestion(session,number);
     }
+    const downloadToggle = $('#downloadToggle');
+    const downloadMenu = $('#downloadMenu');
+    function closeDownloadMenu(returnFocus=false) {
+      downloadMenu.hidden = true;
+      downloadToggle.setAttribute('aria-expanded','false');
+      if(returnFocus) downloadToggle.focus();
+    }
+    downloadToggle.addEventListener('click',()=>{
+      const opening = downloadMenu.hidden;
+      downloadMenu.hidden = !opening;
+      downloadToggle.setAttribute('aria-expanded',String(opening));
+      if(opening) downloadMenu.querySelector('a').focus();
+    });
+    document.addEventListener('click',event=>{if(!event.target.closest('.download-menu'))closeDownloadMenu();});
+    document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!downloadMenu.hidden)closeDownloadMenu(true);});
+    downloadMenu.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>closeDownloadMenu()));
     $('#typeToggle').addEventListener('click',()=>{document.body.classList.toggle('large-type');$('#typeToggle').textContent=document.body.classList.contains('large-type')?'A+':'Aa';});
     const typeStyle=document.createElement('style');typeStyle.textContent='.large-type .analysis-content p,.large-type .english,.large-type .translation{font-size:1.12em!important}';document.head.appendChild(typeStyle);
     load().catch(error=>{$('#questionList').innerHTML='<p class="nav-loading">1998 年会议资料载入失败。</p>';$('#analysisPane').innerHTML=`<h1>页面载入失败</h1><p>${esc(error.message)}</p>`;$('#transcriptPane').textContent=error.message;});
