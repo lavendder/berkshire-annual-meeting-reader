@@ -298,7 +298,8 @@
       1999: { transcript: 'annual_meeting/1999_Annual_Meeting.md', analysis: 'annual_meeting/1999_股东大会精译与拆解.md' },
       2000: { transcript: 'annual_meeting/2000_Annual_Meeting.md', analysis: 'annual_meeting/2000_股东大会精译与拆解.md' },
       2001: { transcript: 'annual_meeting/2001_Annual_Meeting.md', analysis: 'annual_meeting/2001_股东大会精译与拆解.md' },
-      2002: { transcript: 'annual_meeting/2002_Annual_Meeting.md', analysis: 'annual_meeting/2002_股东大会精译与拆解.md' }
+      2002: { transcript: 'annual_meeting/2002_Annual_Meeting.md', analysis: 'annual_meeting/2002_股东大会精译与拆解.md' },
+      2003: { transcript: 'annual_meeting/2003_Annual_Meeting.md', analysis: 'annual_meeting/2003_股东大会精译与拆解.md' }
     };
     const state = { year: 1998, questions: { morning: [], afternoon: [] }, session: 'morning', question: null };
     const $ = (selector) => document.querySelector(selector);
@@ -383,6 +384,28 @@
       const toast=$('#toast'); toast.textContent=message; toast.classList.add('show');
       clearTimeout(showToast.timer); showToast.timer=setTimeout(()=>toast.classList.remove('show'),2400);
     }
+    function parseTranscriptFromAnalysis(text, analysis) {
+      const lines=text.replace(/\r/g,'').split('\n');
+      const result={morning:[],afternoon:[]};
+      for(const session of ['morning','afternoon']) {
+        for(const q of analysis[session]) {
+          const ref=q.markdown.match(/\[(?:原文|汇编)第\s*(\d+)\s*[–—-]\s*(\d+)\s*行\]/);
+          if(!ref)throw new Error(`${q.number} 节缺少可定位的原文行号`);
+          const chunk=lines.slice(Number(ref[1])-1,Number(ref[2])).join('\n');
+          const blocks=splitBlocks(chunk), paragraphs=[];
+          for(let i=0;i<blocks.length;i++) {
+            const block=blocks[i];
+            if(/^中文翻译：/.test(block))continue;
+            let chinese='';
+            if(blocks[i+1]?.startsWith('中文翻译：'))chinese=blocks[++i].slice('中文翻译：'.length);
+            const english=block.replace(/^#{1,6}\s*/,'').replace(/^\*{0,2}\d+\.\s*/,'').replace(/\*{2}$/,'').trim();
+            if(english)paragraphs.push({english,chinese});
+          }
+          result[session].push({number:q.number,sourceTitle:`Question ${String(q.number).padStart(2,'0')}`,sourceTitleZh:q.title,paragraphs});
+        }
+      }
+      return result;
+    }
     function currentList() { return state.questions[state.session]; }
     function renderNav() {
       const list=$('#questionList');
@@ -463,7 +486,8 @@
       setDownloadLinks(year);
       document.querySelectorAll('.year-button').forEach(b=>{const active=Number(b.textContent)===year;b.classList.toggle('active',active);b.classList.toggle('pending',!active&&!yearFiles[Number(b.textContent)]);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});
       const [sourceText,analysisText]=await Promise.all([files.transcript,files.analysis].map(url=>fetch(url).then(r=>{if(!r.ok)throw new Error(`无法载入 ${url}`);return r.text();})));
-      const source=parseTranscript(sourceText), analysis=parseAnalysis(analysisText);
+      let source=parseTranscript(sourceText); const analysis=parseAnalysis(analysisText);
+      if(['morning','afternoon'].some(key=>source[key].length!==analysis[key].length))source=parseTranscriptFromAnalysis(sourceText,analysis);
       for(const key of ['morning','afternoon']) {
         if(source[key].length!==analysis[key].length)throw new Error(`${year} 年${key==='morning'?'上午':'下午'}场原文与中文拆解节数不一致：${source[key].length} / ${analysis[key].length}`);
         state.questions[key]=source[key].map((q,i)=>({...q,...analysis[key][i]}));
