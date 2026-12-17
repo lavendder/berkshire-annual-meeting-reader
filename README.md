@@ -23,6 +23,6 @@ python3 -m http.server 4173
 
 ## GitHub Pages
 
-`.github/workflows/pages.yml` 会在 `main` 分支更新后发布根目录静态页面。首次发布前，需要在 GitHub 仓库设置中启用 Pages，并选择 GitHub Actions 作为部署来源。
+`.github/workflows/pages.yml` 会在 `main` 分支更新后发布根目录静态页面；GitHub Pages 的部署来源设为 GitHub Actions。
 
 本地完整资料库通过 `.gitignore` 保留；首版只提交 1998 年原始实录和拆解文档。后续年份经核对后再逐项加入公开版本。
