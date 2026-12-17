@@ -319,7 +319,7 @@
         if (/^Afternoon session$/i.test(block)) { session='afternoon'; current=null; continue; }
         if (!session) continue;
         const heading = block.match(/^(\d+)\.\s*(.+)$/);
-        if (heading && !block.includes('\n') && !block.includes(':')) {
+        if (heading && !block.includes('\n')) {
           current = { number:Number(heading[1]), sourceTitle:heading[2], sourceTitleZh:'', paragraphs:[] };
           result[session].push(current);
           const next = blocks[i+1];
